@@ -1,0 +1,5 @@
+.DS_Store
+.env*.local
+.wxt/
+dist/
+node_modules/

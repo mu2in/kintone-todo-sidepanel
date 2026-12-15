@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <defs>
+    <clipPath id="icon-edge">
+      <rect width="256" height="256" rx="56" />
+    </clipPath>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="#171519" />
+  <g clip-path="url(#icon-edge)" fill="#8a5cf6">
+    <path
+      d="M-18 191c16-19 36-13 44-23c8-10-1-24 7-29c9-6 17 10 24 18c6 7 14 0 23-4
+         c12-6 23-2 24 7c1 10-17 16-17 25c0 11 19 16 17 27c-2 10-20 8-31 7
+         c-12-2-16 4-16 17c1 12-5 24-19 29H-18z"
+    />
+    <ellipse cx="22" cy="121" rx="7" ry="11" transform="rotate(-25 22 121)" />
+    <ellipse cx="110" cy="239" rx="10" ry="8" transform="rotate(29 110 239)" />
+    <circle cx="129" cy="247" r="4" />
+  </g>
+  <path
+    d="M127 60H79a19 19 0 0 0-19 19v98a19 19 0 0 0 19 19h98a19 19 0 0 0 19-19v-48"
+    fill="none"
+    stroke="#fffaf3"
+    stroke-linecap="round"
+    stroke-width="15"
+    transform="rotate(-7 128 128)"
+  />
+  <path
+    d="m84 139 26 25 41-49"
+    fill="none"
+    stroke="#ffbf00"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    stroke-width="21"
+  />
+  <g clip-path="url(#icon-edge)">
+    <g transform="translate(176 96) rotate(39.92) scale(0.98 1.23)">
+      <path
+        d="M-16-38h32C19-34 21-29 21-24C21-11 10 0-8 7
+           C-6 1-8-4-12-9C-20-17-23-28-16-38z"
+        fill="#ffbf00"
+      />
+      <path d="M-11-48c0-15 3-32 5-47a8 8 0 0 1 16 0c2 15 4 32 3 47z" fill="#ffbf00" />
+      <rect x="-17" y="-50" width="34" height="13" rx="2" fill="#fffaf3" />
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,91 @@
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.actions {
+  display: flex;
+  gap: 6px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 18px;
+}
+main {
+  padding: 16px;
+}
+a {
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+/* ステータスごとのグループ。見出しをクリックすると開閉する。 */
+.status-group {
+  margin-bottom: 12px;
+}
+
+.status-group summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-weight: 650;
+  cursor: pointer;
+  list-style: none;
+}
+
+/* 開閉できることがわかるように、見出しの左に三角を付ける。 */
+.status-group summary::before {
+  content: '▸';
+  color: var(--muted);
+  transition: transform 0.15s;
+}
+
+.status-group[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.status-group .count {
+  min-width: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  color: var(--muted);
+  background: var(--border);
+  font-size: 12px;
+  text-align: center;
+}
+
+#tasks ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+#tasks li {
+  margin-bottom: 8px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.task-title {
+  font-weight: 650;
+}
+.task-meta {
+  margin: 4px 0 0;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.task-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}

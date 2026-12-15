@@ -1,0 +1,53 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git add:*)",
+      "Bash(git fetch:*)",
+      "Bash(git status:*)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(git grep:*)",
+      "Bash(git tag --list:*)",
+      "Bash(mkdir:*)",
+      "Bash(pnpm install:*)",
+      "Bash(pnpm build:*)",
+      "Bash(pnpm test:*)",
+      "Bash(pnpm check:*)",
+      "Bash(pnpm format:fix)"
+    ],
+    "deny": [
+      "Bash(rm -rf:*)",
+      "Read(id_rsa)",
+      "Read(id_ed25519)",
+      "Edit(id_rsa)",
+      "Edit(id_ed25519)",
+      "Bash(env)",
+      "Read(.env*)",
+      "Edit(.env*)",
+      "Bash(npm install:*)",
+      "Bash(npx:*)"
+    ],
+    "ask": [
+      "Bash(cat:*)",
+      "Bash(curl:*)",
+      "Bash(wget:*)",
+      "Bash(sudo:*)",
+      "Bash(git commit:*)",
+      "Bash(git push:*)",
+      "Bash(git merge:*)",
+      "Bash(git rebase:*)",
+      "Bash(git reset:*)",
+      "Bash(git cherry-pick:*)",
+      "Bash(git revert:*)"
+    ]
+  },
+  "enableAllProjectMcpServers": false,
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [{ "type": "command", "command": "pnpm -s format:fix" }]
+      }
+    ]
+  }
+}

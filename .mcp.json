@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "kintone-documentation": {
+      "type": "http",
+      "url": "https://mcp.cybozu.dev/mcp"
+    }
+  }
+}

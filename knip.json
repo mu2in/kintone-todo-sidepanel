@@ -1,0 +1,10 @@
+{
+  "$schema": "./node_modules/knip/schema.json",
+  "entry": ["src/entrypoints/options/main.tsx", "src/entrypoints/sidepanel/main.tsx"],
+  "includeEntryExports": true,
+  "rules": {
+    "cycles": "error"
+  },
+  "treatConfigHintsAsErrors": true,
+  "treatTagHintsAsErrors": true
+}

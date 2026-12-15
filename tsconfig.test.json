@@ -1,0 +1,13 @@
+{
+  // Vitest がテストを変換するときに読む tsconfig。
+  // tsconfig.json は WXT が生成する .wxt/tsconfig.json を継承するため、.wxt/ がなくてもテストできるように分けている。
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "Preserve",
+    "moduleResolution": "Bundler",
+    "verbatimModuleSyntax": true,
+    "strict": true,
+    "noEmit": true
+  },
+  "include": ["src/**/*.ts"]
+}
