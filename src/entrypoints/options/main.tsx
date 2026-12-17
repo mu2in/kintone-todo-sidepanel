@@ -68,7 +68,7 @@ function Options() {
       return;
     }
 
-    setStatus({ message: 'kintone への接続を確認しています…', error: false });
+    setStatus({ message: 'Kintone への接続を確認しています…', error: false });
     let problem: ReactNode;
     let hasRecords = false;
     try {
@@ -82,7 +82,7 @@ function Options() {
       if (error instanceof KintoneLoginError) {
         problem = (
           <>
-            kintone にログインしていません。
+            Kintone にログインしていません。
             <a href={app.appUrl} target="_blank" rel="noopener noreferrer">
               ログイン
             </a>
@@ -92,7 +92,7 @@ function Options() {
       } else if (error instanceof KintoneRequestError) {
         problem = error.message;
       } else {
-        problem = 'kintone への接続を確認できませんでした。';
+        problem = 'Kintone への接続を確認できませんでした。';
       }
     }
     if (problem) {
@@ -120,8 +120,8 @@ function Options() {
 
   return (
     <main>
-      <h1>kintone To Do の設定</h1>
-      <p>To Do は、この Chrome でログインしている kintone のアカウントで取得します。</p>
+      <h1>Kintone To Do の設定</h1>
+      <p>To Do は、この Chrome でログインしている Kintone のアカウントで取得します。</p>
       <form id="connection" autoComplete="off" onSubmit={save}>
         <fieldset disabled={busy}>
           <label htmlFor="app-url">アプリ URL</label>

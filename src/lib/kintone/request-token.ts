@@ -5,7 +5,7 @@ import { KintoneRequestError } from './client';
 const frameRuleId = 1;
 const timeoutMs = 15_000;
 
-// 書き込みに必要な CSRF トークンを kintone の画面から取得し、公式クライアントが読める場所に置く。
+// 書き込みに必要な CSRF トークンを Kintone の画面から取得し、公式クライアントが読める場所に置く。
 // 公式クライアントにはトークンを渡すオプションがなく、グローバルの kintone.getRequestToken() を呼ぶため、同じ形で用意する。
 // 公式クライアントはトークンを使い回すので、書き込むときは、この関数の後に新しいクライアントを作る。
 // See: https://cybozu.dev/ja/kintone/docs/js-api/api/get-csrf-token/
@@ -24,7 +24,7 @@ export async function clearFrameRule(): Promise<void> {
   await browser.declarativeNetRequest.updateSessionRules({ removeRuleIds: [frameRuleId] });
 }
 
-// kintone の画面は X-Frame-Options で別ドメインへの埋め込みを禁止している。
+// Kintone の画面は X-Frame-Options で別ドメインへの埋め込みを禁止している。
 // この拡張機能が開く iframe に限り、トークンを取得する間だけヘッダーを外す。
 async function allowFrame(origin: string): Promise<void> {
   await browser.declarativeNetRequest.updateSessionRules({
@@ -67,7 +67,7 @@ async function readRequestToken({ origin, appUrl }: KintoneApp): Promise<string>
       timer = setTimeout(() => {
         reject(
           new KintoneRequestError(
-            'kintone の画面を読み込めませんでした。ログインしているかを確認してください。',
+            'Kintone の画面を読み込めませんでした。ログインしているかを確認してください。',
           ),
         );
       }, timeoutMs);

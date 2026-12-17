@@ -7,17 +7,17 @@ export class KintoneRequestError extends Error {
   override name = 'KintoneRequestError';
 }
 
-// kintone にログインしていない場合のエラー。
+// Kintone にログインしていない場合のエラー。
 export class KintoneLoginError extends KintoneRequestError {
   override name = 'KintoneLoginError';
 }
 
-// kintone の応答を受け取れなかった場合のエラー。書き込みでは、kintone 側で処理が済んでいる場合もある。
+// Kintone の応答を受け取れなかった場合のエラー。書き込みでは、Kintone 側で処理が済んでいる場合もある。
 export class KintoneConnectionError extends KintoneRequestError {
   override name = 'KintoneConnectionError';
 }
 
-// kintone REST API を、Chrome でログイン中の kintone のセッションで呼び出すクライアントを作る。
+// Kintone REST API を、Chrome でログイン中の Kintone のセッションで呼び出すクライアントを作る。
 // セッションはドメインごとなので、クライアントもドメイン（origin）ごとに作り、アプリは各メソッドで指定する。
 // 書き込み（POST・PUT・DELETE）には CSRF トークンも必要なので、先に provideRequestToken で用意する。
 // See: https://cybozu.dev/ja/kintone/docs/rest-api/overview/authentication/
@@ -25,7 +25,7 @@ export function createClient(origin: string): KintoneRestAPIClient {
   return new KintoneRestAPIClient({ baseUrl: origin });
 }
 
-// API の呼び出しにタイムアウトを付け、kintone のエラーと通信エラーを表示用のメッセージに変える。
+// API の呼び出しにタイムアウトを付け、Kintone のエラーと通信エラーを表示用のメッセージに変える。
 // ブラウザーではクライアントにタイムアウトを指定できないため、ここで待つのを打ち切る。通信そのものは中止しない。
 export async function request<T>(
   apiCall: Promise<T>,
@@ -46,7 +46,7 @@ export async function request<T>(
 
 function connectionError(cause?: unknown): KintoneConnectionError {
   return new KintoneConnectionError(
-    'kintone に接続できませんでした。接続先とネットワークを確認してください。',
+    'Kintone に接続できませんでした。接続先とネットワークを確認してください。',
     { cause },
   );
 }
@@ -56,7 +56,7 @@ function toDisplayError(error: unknown): unknown {
   if (error instanceof KintoneRestAPIError) {
     if (error.status === 401) {
       return new KintoneLoginError(
-        'kintone にログインしていません。ログインしてから、もう一度お試しください。',
+        'Kintone にログインしていません。ログインしてから、もう一度お試しください。',
         { cause: error },
       );
     }
@@ -68,7 +68,7 @@ function toDisplayError(error: unknown): unknown {
     }
     const code = error.code ? ' / ' + error.code : '';
     return new KintoneRequestError(
-      'kintone API のエラー（HTTP ' +
+      'Kintone API のエラー（HTTP ' +
         error.status +
         code +
         '）。アプリ URL と、アプリへのアクセス権を確認してください。',

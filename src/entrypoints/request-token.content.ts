@@ -2,7 +2,7 @@ import { defineContentScript } from 'wxt/utils/define-content-script';
 
 type KintoneWindow = Window & { kintone?: { getRequestToken?: () => string } };
 
-// サイドパネルが iframe で開いた kintone の画面から、CSRF トークンをサイドパネルに渡す。
+// サイドパネルが iframe で開いた Kintone の画面から、CSRF トークンをサイドパネルに渡す。
 // kintone オブジェクトはページ側にしかないので、MAIN ワールドで実行する。
 export default defineContentScript({
   matches: ['https://*.cybozu.com/k/*'],

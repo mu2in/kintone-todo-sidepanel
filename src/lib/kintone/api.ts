@@ -100,7 +100,7 @@ export async function fetchProcessManagement(
 // アクションを実行して、レコードのステータスを進める。更新後のステータスとリビジョンを反映したレコードを返す。
 // 先に provideRequestToken でトークンを用意しておく。
 // 表示した後にほかの人が更新していた場合に失敗するよう、revision を付ける。
-// アクションを実行できる利用者と条件は kintone が判定し、満たさなければエラーになる。
+// アクションを実行できる利用者と条件は Kintone が判定し、満たさなければエラーになる。
 // See: https://cybozu.dev/ja/kintone/docs/rest-api/records/update-status/
 export async function updateStatus(
   client: KintoneRestAPIClient,

@@ -1,4 +1,4 @@
-# ADR-0003: kintone REST API を、公式クライアントのセッション認証で呼び出す
+# ADR-0003: Kintone REST API を、公式クライアントのセッション認証で呼び出す
 
 - Status: Accepted
 - Date: 2026-12-14
@@ -16,9 +16,9 @@ API を呼ぶ関数ごとに、URL の組み立て、セッション認証のヘ
 
 - REST API は `@kintone/rest-api-client` で呼び出す。`auth` を指定せず、セッション認証にする。
 - クライアントは `src/lib/kintone/client.ts` の `createClient` で作る。  
-  セッションは kintone のドメインごとなので、クライアントもドメイン（origin）ごとに作り、アプリ ID は各メソッドの引数で渡す。
+  セッションは Kintone のドメインごとなので、クライアントもドメイン（origin）ごとに作り、アプリ ID は各メソッドの引数で渡す。
 - API の呼び出しは、同じファイルの `request` で包む。  
-  `request` は、15 秒のタイムアウトと、kintone のエラーと通信エラーを表示用のメッセージに変える処理だけを受け持つ。
+  `request` は、15 秒のタイムアウトと、Kintone のエラーと通信エラーを表示用のメッセージに変える処理だけを受け持つ。
 - クエリやステータスの並び順など To Do アプリに固有の処理は `src/lib/kintone/api.ts` に置き、クライアントを引数で受け取る。
 - レコードの型は、公式クライアントの `KintoneRecordField` を組み合わせて `src/lib/kintone/types.ts` に書く。
 

@@ -83,7 +83,7 @@ describe(provideRequestToken, () => {
     vi.useFakeTimers();
 
     const result = expect(provideRequestToken(app)).rejects.toThrow(
-      'kintone の画面を読み込めませんでした',
+      'Kintone の画面を読み込めませんでした',
     );
     await vi.advanceTimersByTimeAsync(15_000);
     await result;

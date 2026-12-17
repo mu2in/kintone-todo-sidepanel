@@ -164,7 +164,7 @@ function SidePanel() {
         if (!granted) {
           setView({
             appUrl,
-            message: 'Chrome の拡張機能の設定で、kintone へのサイトアクセスを許可してください。',
+            message: 'Chrome の拡張機能の設定で、Kintone へのサイトアクセスを許可してください。',
           });
           return;
         }
@@ -230,7 +230,7 @@ function SidePanel() {
       const reason = error instanceof KintoneRequestError ? error.message : '';
       const message =
         error instanceof KintoneConnectionError
-          ? 'kintone の応答を確認できませんでした。ステータスが更新されている場合もあるので、「再取得」を押して確認してください。'
+          ? 'Kintone の応答を確認できませんでした。ステータスが更新されている場合もあるので、「再取得」を押して確認してください。'
           : 'ステータスを更新できませんでした。' + reason;
       setView((current) => ({ ...current, message, error: true }));
     } finally {
@@ -241,7 +241,7 @@ function SidePanel() {
   async function openAddRecord() {
     if (!listUrl) return;
     try {
-      // kintone のレコード追加画面を新しいタブで開く。
+      // Kintone のレコード追加画面を新しいタブで開く。
       await browser.tabs.create({ url: listUrl + 'edit' });
     } catch {
       setView((current) => ({ ...current, message: '追加画面を開けませんでした。', error: true }));
@@ -251,7 +251,7 @@ function SidePanel() {
   return (
     <>
       <header>
-        <h1>kintone To Do</h1>
+        <h1>Kintone To Do</h1>
         <div className="actions">
           <button id="add" type="button" onClick={openAddRecord} disabled={!listUrl}>
             追加
@@ -264,7 +264,7 @@ function SidePanel() {
       <main>
         {listUrl && (
           <a id="app-link" href={listUrl} target="_blank" rel="noopener noreferrer">
-            kintone で一覧を開く ↗
+            Kintone で一覧を開く ↗
           </a>
         )}
         <p id="status" role="status" data-error={view.error || undefined}>

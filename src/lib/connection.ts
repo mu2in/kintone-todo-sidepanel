@@ -1,4 +1,4 @@
-// 保存する接続設定。認証は kintone のログインセッションで行うので、認証情報は保存しない。
+// 保存する接続設定。認証は Kintone のログインセッションで行うので、認証情報は保存しない。
 export type Connection = {
   appUrl: string;
   allowUpdate?: boolean;

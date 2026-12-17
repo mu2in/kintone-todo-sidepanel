@@ -7,8 +7,8 @@ const openSidePanelMenuId = 'openSidePanel';
 
 // ツールバーのアイコンを右クリックしたときのメニュー
 const menuItems = {
-  openList: { title: 'kintone で To Do 一覧を開く', path: '' },
-  addRecord: { title: 'kintone で To Do を追加する', path: 'edit' },
+  openList: { title: 'Kintone で To Do 一覧を開く', path: '' },
+  addRecord: { title: 'Kintone で To Do を追加する', path: 'edit' },
 } as const;
 
 export default defineBackground(() => {

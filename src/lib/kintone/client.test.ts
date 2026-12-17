@@ -22,7 +22,7 @@ describe(request, () => {
     const result = request(Promise.reject(apiError(401, 'CB_AU01')));
 
     await expect(result).rejects.toThrow(KintoneLoginError);
-    await expect(result).rejects.toThrow('kintone にログインしていません');
+    await expect(result).rejects.toThrow('Kintone にログインしていません');
   });
 
   it('エラー応答では HTTP ステータスとエラーコードを含めて失敗する', async () => {
@@ -44,14 +44,14 @@ describe(request, () => {
     const result = request(Promise.reject(error));
 
     await expect(result).rejects.toThrow(KintoneConnectionError);
-    await expect(result).rejects.toThrow('kintone に接続できませんでした');
+    await expect(result).rejects.toThrow('Kintone に接続できませんでした');
   });
 
   it('時間内に応答がない場合も、接続できなかったものとして扱う', async () => {
     const result = request(new Promise<never>(vi.fn()), 1);
 
     await expect(result).rejects.toThrow(KintoneConnectionError);
-    await expect(result).rejects.toThrow('kintone に接続できませんでした');
+    await expect(result).rejects.toThrow('Kintone に接続できませんでした');
   });
 
   it('それ以外のエラーは、そのまま返す', async () => {

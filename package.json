@@ -2,7 +2,7 @@
   "name": "kintone-todo-sidepanel",
   "version": "1.0.0",
   "private": true,
-  "description": "kintone の To Do アプリを Chrome のサイドパネルで確認できる拡張機能のサンプル",
+  "description": "Kintone の To Do アプリを Chrome のサイドパネルで確認できる拡張機能のサンプル",
   "license": "MIT",
   "type": "module",
   "scripts": {

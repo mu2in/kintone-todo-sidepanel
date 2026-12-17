@@ -1,6 +1,6 @@
 # エージェント向けガイド
 
-このリポジトリは、kintone の To Do アプリを Chrome のサイドパネルに表示する拡張機能の公開用サンプルである。  
+このリポジトリは、Kintone の To Do アプリを Chrome のサイドパネルに表示する拡張機能の公開用サンプルである。  
 WXT と TypeScript を使い、画面は React と CSS で構成する。  
 作業するエージェントは、変更前に関連するドキュメントとコーディング規約を確認する。
 
@@ -10,9 +10,9 @@ WXT と TypeScript を使い、画面は React と CSS で構成する。
   コマンド名・識別子・既存の技術用語は原表記を使う。
 - 読者がクローンして試し、改良することを想定したサンプルとして、設定の保存からレコードの取得・描画までを追いやすく保つ。  
   共通化や依存パッケージの追加は必要な範囲に留める。
-- 認証は Chrome でログイン中の kintone のセッションで行い、拡張機能には認証情報を保存しない。
+- 認証は Chrome でログイン中の Kintone のセッションで行い、拡張機能には認証情報を保存しない。
 - ソース、README、テスト、配布 ZIP では、`https://example.cybozu.com` などのダミーの URL・ID・氏名を使う。  
-  実在する kintone の環境の URL、アプリ ID、利用者の氏名やログイン名、認証情報を書かない。
+  実在する Kintone の環境の URL、アプリ ID、利用者の氏名やログイン名、認証情報を書かない。
 - `.env.local` には開発用のアプリ URL を指定できるが、内容をコミットや出力に含めない。
 - ファイルを削除する場合は、対象、変更内容、影響範囲を事前に説明し、ユーザーの承認を得る。
 - エラーを回避するために Oxlint、Oxfmt、Knip、TypeScript の設定を弱めない。
@@ -39,7 +39,7 @@ WXT と TypeScript を使い、画面は React と CSS で構成する。
 - `src/entrypoints/sidepanel/`
   - To Do 一覧の表示とステータスの更新
 - `src/entrypoints/request-token.content.ts`
-  - サイドパネルの iframe で開いた kintone の画面から、CSRF トークンを渡すコンテンツスクリプト
+  - サイドパネルの iframe で開いた Kintone の画面から、CSRF トークンを渡すコンテンツスクリプト
 - `src/lib/connection.ts`
   - 接続設定の型とアプリ URL の検証
 - `src/lib/kintone/client.ts`

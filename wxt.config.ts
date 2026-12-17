@@ -20,13 +20,13 @@ export default defineConfig({
   vite: () => ({ optimizeDeps: { entries: ['src/**/*.html'] } }),
   webExt: chromeBinary ? { binaries: { chrome: chromeBinary } } : undefined,
   manifest: {
-    name: 'kintone To Do サイドパネル',
-    description: 'kintone の To Do アプリを Chrome のサイドパネルで確認できます。',
+    name: 'Kintone To Do サイドパネル',
+    description: 'Kintone の To Do アプリを Chrome のサイドパネルで確認できます。',
     minimum_chrome_version: '123',
     permissions: ['storage', 'contextMenus', 'declarativeNetRequestWithHostAccess'],
     host_permissions: ['https://*.cybozu.com/*'],
     action: {
-      default_title: 'kintone To Do を開く',
+      default_title: 'Kintone To Do を開く',
     },
   },
   zip: {
